@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Workout Planner - Day 89</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="app">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="header-left">
+                    <h1 class="logo">
+                        <i class="fas fa-dumbbell"></i>
+                        <span>Workout Planner</span>
+                    </h1>
+                </div>
+                <div class="header-right">
+                    <button class="icon-btn" id="calendar-view-btn" title="Calendar View">
+                        <i class="fas fa-calendar"></i>
+                    </button>
+                    <button class="icon-btn" id="stats-btn" title="Statistics">
+                        <i class="fas fa-chart-line"></i>
+                    </button>
+                    <button class="icon-btn" id="settings-btn" title="Settings">
+                        <i class="fas fa-cog"></i>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Sidebar -->
+            <aside class="sidebar">
+                <nav class="sidebar-nav">
+                    <a href="#" class="nav-item active" data-view="today">
+                        <i class="fas fa-calendar-day"></i>
+                        <span>Today's Workout</span>
+                    </a>
+                    <a href="#" class="nav-item" data-view="plans">
+                        <i class="fas fa-clipboard-list"></i>
+                        <span>Workout Plans</span>
+                    </a>
+                    <a href="#" class="nav-item" data-view="exercises">
+                        <i class="fas fa-dumbbell"></i>
+                        <span>Exercise Library</span>
+                    </a>
+                    <a href="#" class="nav-item" data-view="progress">
+                        <i class="fas fa-chart-bar"></i>
+                        <span>Progress</span>
+                    </a>
+                </nav>
+            </aside>
+
+            <!-- Content Area -->
+            <div class="content-area">
+                <!-- Today's Workout View -->
+                <div class="view active" id="today-view">
+                    <div class="view-header">
+                        <h2>Today's Workout</h2>
+                        <button class="btn btn-primary" id="start-workout-btn">
+                            <i class="fas fa-play"></i>
+                            Start Workout
+                        </button>
+                    </div>
+
+                    <div class="workout-summary">
+                        <div class="summary-card">
+                            <div class="summary-icon">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <div class="summary-content">
+                                <h3>Estimated Time</h3>
+                                <p class="summary-value">45 min</p>
+                            </div>
+                        </div>
+                        <div class="summary-card">
+                            <div class="summary-icon">
+                                <i class="fas fa-fire"></i>
+                            </div>
+                            <div class="summary-content">
+                                <h3>Calories</h3>
+                                <p class="summary-value">~350 kcal</p>
+                            </div>
+                        </div>
+                        <div class="summary-card">
+                            <div class="summary-icon">
+                                <i class="fas fa-list-check"></i>
+                            </div>
+                            <div class="summary-content">
+                                <h3>Exercises</h3>
+                                <p class="summary-value">6 exercises</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="workout-exercises" id="today-exercises">
+                        <!-- Exercises will be populated by JavaScript -->
+                    </div>
+                </div>
+
+                <!-- Workout Plans View -->
+                <div class="view" id="plans-view">
+                    <div class="view-header">
+                        <h2>Workout Plans</h2>
+                        <button class="btn btn-primary" id="create-plan-btn">
+                            <i class="fas fa-plus"></i>
+                            Create Plan
+                        </button>
+                    </div>
+
+                    <div class="plans-grid" id="plans-grid">
+                        <!-- Plans will be populated by JavaScript -->
+                    </div>
+                </div>
+
+                <!-- Exercise Library View -->
+                <div class="view" id="exercises-view">
+                    <div class="view-header">
+                        <h2>Exercise Library</h2>
+                        <div class="search-box">
+                            <i class="fas fa-search"></i>
+                            <input type="text" id="exercise-search" placeholder="Search exercises...">
+                        </div>
+                    </div>
+
+                    <div class="exercise-filters">
+                        <button class="filter-btn active" data-filter="all">All</button>
+                        <button class="filter-btn" data-filter="chest">Chest</button>
+                        <button class="filter-btn" data-filter="back">Back</button>
+                        <button class="filter-btn" data-filter="shoulders">Shoulders</button>
+                        <button class="filter-btn" data-filter="arms">Arms</button>
+                        <button class="filter-btn" data-filter="legs">Legs</button>
+                        <button class="filter-btn" data-filter="cardio">Cardio</button>
+                    </div>
+
+                    <div class="exercises-grid" id="exercises-grid">
+                        <!-- Exercises will be populated by JavaScript -->
+                    </div>
+                </div>
+
+                <!-- Progress View -->
+                <div class="view" id="progress-view">
+                    <div class="view-header">
+                        <h2>Progress Tracking</h2>
+                        <select class="time-filter" id="progress-time-filter">
+                            <option value="week">This Week</option>
+                            <option value="month">This Month</option>
+                            <option value="year">This Year</option>
+                        </select>
+                    </div>
+
+                    <div class="progress-stats">
+                        <div class="progress-card">
+                            <h3>Workouts Completed</h3>
+                            <p class="progress-number">24</p>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 80%"></div>
+                            </div>
+                            <p class="progress-label">80% of goal</p>
+                        </div>
+                        <div class="progress-card">
+                            <h3>Total Time</h3>
+                            <p class="progress-number">18h 30m</p>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 65%"></div>
+                            </div>
+                            <p class="progress-label">65% of goal</p>
+                        </div>
+                        <div class="progress-card">
+                            <h3>Calories Burned</h3>
+                            <p class="progress-number">8,450</p>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 70%"></div>
+                            </div>
+                            <p class="progress-label">70% of goal</p>
+                        </div>
+                    </div>
+
+                    <div class="progress-chart">
+                        <h3>Weekly Activity</h3>
+                        <div class="chart-container" id="progress-chart">
+                            <!-- Chart will be rendered by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modals -->
+    <!-- Exercise Detail Modal -->
+    <div class="modal" id="exercise-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modal-exercise-name">Exercise Name</h3>
+                <button class="modal-close" id="close-exercise-modal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="exercise-detail">
+                    <div class="exercise-image-placeholder">
+                        <i class="fas fa-image"></i>
+                    </div>
+                    <div class="exercise-info">
+                        <div class="info-item">
+                            <span class="info-label">Muscle Group:</span>
+                            <span class="info-value" id="modal-muscle-group">-</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Equipment:</span>
+                            <span class="info-value" id="modal-equipment">-</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Difficulty:</span>
+                            <span class="info-value" id="modal-difficulty">-</span>
+                        </div>
+                    </div>
+                    <div class="exercise-instructions">
+                        <h4>Instructions</h4>
+                        <p id="modal-instructions">-</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Exercise to Workout Modal -->
+    <div class="modal" id="add-exercise-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Add Exercise</h3>
+                <button class="modal-close" id="close-add-exercise-modal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="add-exercise-form">
+                    <div class="form-group">
+                        <label>Sets</label>
+                        <input type="number" id="exercise-sets" min="1" value="3" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Reps</label>
+                        <input type="number" id="exercise-reps" min="1" value="10" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Weight (kg)</label>
+                        <input type="number" id="exercise-weight" min="0" step="0.5" value="0">
+                    </div>
+                    <div class="form-group">
+                        <label>Rest (seconds)</label>
+                        <input type="number" id="exercise-rest" min="0" value="60">
+                    </div>
+                    <button type="submit" class="btn btn-primary">Add to Workout</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
+
